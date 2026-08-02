@@ -1,0 +1,48 @@
+# Composer-managed code. drupdater runs `composer install` itself as its third
+# phase, so none of this belongs in the repository.
+/vendor
+/recipes
+/web/core
+/web/libraries
+/web/modules/contrib
+/web/profiles/contrib
+/web/themes/contrib
+/drush/Commands/contrib
+
+# Scaffolded files (index.php, .htaccess, autoload.php, robots.txt, ...) are
+# deliberately NOT ignored: a core update rewrites some of them, and drupdater
+# committing that diff is part of what this repository tests.
+
+# Site-specific files.
+/web/sites/*/services*.yml
+/web/sites/*/private
+/web/sites/*/files
+
+# web/sites/*/settings.php is COMMITTED here, one per site, unlike in a normal
+# Drupal project: drupdater's preflight requires each to exist and its installer
+# appends to them rather than creating them. web/sites/sites.php is committed for
+# the same reason -- without it SITE_NAME resolves nothing and every site but
+# default is silently skipped. Do not add ignore rules for either.
+
+# Translations live at the repository root, not under web/sites/*/files: that is
+# where the default site's locale.settings translation.path points, and drupdater
+# stages whatever that resolves to. Deliberately NOT ignored.
+
+# Local databases. drupdater writes <site>.sqlite beside the checkout rather
+# than inside it, but a stray one from a manual run should never be committed.
+*.sqlite
+.ht.*.sqlite
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/

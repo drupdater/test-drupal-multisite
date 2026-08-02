@@ -1,0 +1,11 @@
+uuid: 5ac47d11-5a7a-4d64-8619-d2cbb01a8287
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: lBXDpdDPXQtrfTJQhr6MjRJJEEyYSoRJ0acdvHLsWeA
+id: en
+label: English
+direction: ltr
+weight: 0
+locked: false

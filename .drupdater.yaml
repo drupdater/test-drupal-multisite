@@ -1,0 +1,22 @@
+# Two sites sharing one codebase. This list is the only way drupdater learns
+# about them -- there is no auto-discovery -- and the names are the directory
+# names under web/sites/.
+sites: [default, second]
+
+# Two baseline installs plus two site updates, and the integration job runs the
+# whole thing twice to check idempotency. The 30m default is not enough.
+timeout: 45m
+
+run_types:
+  normal:
+    addons:
+      - translations_updater
+      - unsupported_modules
+      - composer_normalizer
+    # Never merge anything here. The value of this repository is that main
+    # never moves.
+    auto_merge: false
+  security:
+    # composer_audit is mandatory in security mode and is added automatically.
+    addons: []
+    auto_merge: false

@@ -1,0 +1,5 @@
+name: 'Drupdater Fixture'
+type: module
+description: 'Holds the translatable strings locale_deploy extracts on the default site. Enabled on both sites so the two configuration exports have a custom module in common.'
+package: Testing
+core_version_requirement: ^11

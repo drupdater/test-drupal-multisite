@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Fixture module for the drupdater multi-site regression testbed.
+ *
+ * Unlike its namesake in test-drupal-cms this file is deliberately CLEAN: that
+ * repository is where code_beautifier and deprecations_remover are exercised.
+ * This one is about the per-site phases, and a module both sites enable is the
+ * cheapest way to give the two configuration exports something in common.
+ */
+
+/**
+ * Holds strings for locale_deploy's custom-translations workflow.
+ *
+ * locale_deploy extracts translatable strings from modules/custom with potx and
+ * writes one translations/custom/custom.LANGCODE.po per enabled language. Only
+ * the default site enables it, so this string is what makes translations_updater
+ * report "updated" for default and a skip reason for second -- the asymmetry
+ * this repository is built to prove.
+ *
+ * Never called, exactly as locale_deploy's own README suggests.
+ */
+function _drupdater_fixture_never_called(): void {
+  t('Paragraphs');
+}
