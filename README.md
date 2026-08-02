@@ -1,3 +1,19 @@
+> [!CAUTION]
+> **This is a fixture branch with a deliberately stale patch — do not merge it into `main`.**
+>
+> `drupal/redirect` is held at 1.12.0 in `composer.lock` while `composer.json`
+> allows `^1`, and `patches/redirect-pin-info.patch` only applies to 1.12.0. Every
+> run therefore has to move the module, find the patch rejected, report a conflict
+> and hold the module back — which is what the `multisite-patches` fixture in
+> drupdater's `.github/integration-fixtures.json` asserts.
+>
+> `composer_patches` is the largest addon in drupdater and, until this branch, no
+> fixture asserted it did anything at all. See `patches/README.md` for why the
+> patch is built the way it is.
+>
+> Updating the lock or fixing the patch would make this branch green and silently
+> stop testing anything.
+
 # test-drupal-multisite
 
 A Drupal **multi-site** project used as drupdater's end-to-end regression target.

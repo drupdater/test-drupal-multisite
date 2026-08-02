@@ -1,0 +1,8 @@
+--- a/redirect.info.yml
++++ b/redirect.info.yml
+@@ -13,3 +13,5 @@
+ version: '8.x-1.12'
+ project: 'redirect'
+ datestamp: 1756419165
++
++# Pinned by the drupdater integration fixture: see patches/README.
