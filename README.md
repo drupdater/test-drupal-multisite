@@ -1,3 +1,18 @@
+> [!CAUTION]
+> **This is a deliberately broken fixture branch — do not merge it into `main`.**
+>
+> `drupal/redirect` is pinned to `^99`, a constraint no release can satisfy, so
+> `composer update` cannot resolve. Drupdater is expected to **fail** here, in the
+> `update shared code` phase, and the `multisite-unsatisfiable` fixture in
+> drupdater's `.github/integration-fixtures.json` asserts exactly that.
+>
+> The point is the run *report*: a failing run has to name the phase that failed
+> instead of just exiting non-zero. Every other fixture asserts a successful run,
+> so without a branch like this the report's whole failure path is never executed.
+>
+> Fixing the constraint would make this branch green and silently stop testing
+> anything.
+
 # test-drupal-multisite
 
 A Drupal **multi-site** project used as drupdater's end-to-end regression target.

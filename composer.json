@@ -21,7 +21,7 @@
         "drupal/core-recommended": "^11.3",
         "drupal/locale_deploy": "^1",
         "drupal/pathauto": "^1",
-        "drupal/redirect": "^1",
+        "drupal/redirect": "^99",
         "drush/drush": "^13.7"
     },
     "conflict": {
