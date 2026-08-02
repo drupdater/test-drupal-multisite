@@ -1,7 +1,7 @@
 # Two sites sharing one codebase. This list is the only way drupdater learns
 # about them -- there is no auto-discovery -- and the names are the directory
 # names under web/sites/.
-sites: [default, second]
+sites: [default, second, third]
 
 # Two baseline installs plus two site updates, and the integration job runs the
 # whole thing twice to check idempotency. The 30m default is not enough.

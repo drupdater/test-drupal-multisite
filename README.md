@@ -1,3 +1,18 @@
+> [!CAUTION]
+> **This is a deliberately broken fixture branch — do not merge it into `main`.**
+>
+> `.drupdater.yaml` lists a third site, `third`, that has no `web/sites/third/`
+> and no `config/third/`. Drupdater is expected to **fail** here, in the
+> `baseline site install` phase, and the `multisite-missing-site` fixture in
+> drupdater's `.github/integration-fixtures.json` asserts exactly that.
+>
+> This is the only fixture where one of the *concurrent* per-site installs fails
+> while the others succeed, so it is what proves `forEachSite` surfaces a single
+> site's error instead of losing it or deadlocking.
+>
+> Creating the missing directories would make this branch green and silently stop
+> testing anything.
+
 # test-drupal-multisite
 
 A Drupal **multi-site** project used as drupdater's end-to-end regression target.
