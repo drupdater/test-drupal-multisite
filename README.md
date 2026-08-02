@@ -1,10 +1,12 @@
 > [!CAUTION]
 > **This is a deliberately broken fixture branch — do not merge it into `main`.**
 >
-> `drupal/redirect` is pinned to `^99`, a constraint no release can satisfy, so
-> `composer update` cannot resolve. Drupdater is expected to **fail** here, in the
-> `update shared code` phase, and the `multisite-unsatisfiable` fixture in
-> drupdater's `.github/integration-fixtures.json` asserts exactly that.
+> `drupal/redirect` is pinned to `^99`. The lock holds 1.13.0, which does not
+> satisfy that constraint at all, so **`composer install` refuses** before any
+> site is touched — this is not merely a stale lock, which composer only warns
+> about. Drupdater is expected to **fail** here, in the `composer install` phase,
+> and the `multisite-lock-conflict` fixture in drupdater's
+> `.github/integration-fixtures.json` asserts exactly that.
 >
 > The point is the run *report*: a failing run has to name the phase that failed
 > instead of just exiting non-zero. Every other fixture asserts a successful run,
